@@ -52,7 +52,20 @@ tail -n 1 fi30.txt
 session-analyzer plot fi30.txt -o fi30.png    # 累積記録
 ```
 
-次に、古典的な実験を走らせます。
+同じセッションは Python なしでも走ります。[experiment-core-rs の最新の Release](https://github.com/OperantKit/experiment-core-rs/releases/latest) から、自分の環境 (Linux x86_64・macOS・Windows x86_64) の `operant-rs` を落とします。
+
+```bash
+# macOS (Apple silicon) の場合。ほかの環境のファイルも Release にある。
+curl -LO https://github.com/OperantKit/experiment-core-rs/releases/latest/download/operant-rs-aarch64-apple-darwin.tar.gz
+tar xzf operant-rs-aarch64-apple-darwin.tar.gz
+./operant-rs-aarch64-apple-darwin/operant-rs run --schedule "FI30s" --output fi30-rs.txt --exit-reinforcers 5
+tail -n 1 fi30-rs.txt
+# 154.56400194973696	state_change	RUNNING	FINISHED
+```
+
+Release には、Node.js とブラウザでセッションを走らせる npm パッケージもあります。図・解析・装置には Python のパッケージが要ります。手順は [Python を入れずにセッションを走らせる](https://github.com/OperantKit/experiment-core-rs/blob/main/README.ja.md#python-を入れずにセッションを走らせる) にあります。
+
+Python のパッケージで、古典的な実験を走らせます。
 
 ```bash
 git clone https://github.com/OperantKit/operantkit-py

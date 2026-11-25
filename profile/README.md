@@ -52,7 +52,20 @@ tail -n 1 fi30.txt
 session-analyzer plot fi30.txt -o fi30.png    # cumulative record
 ```
 
-Then run a classic experiment:
+The same session runs without Python. Download `operant-rs` for your system from the [latest release of experiment-core-rs](https://github.com/OperantKit/experiment-core-rs/releases/latest) (Linux x86_64, macOS, Windows x86_64):
+
+```bash
+# macOS on Apple silicon; the release has the files for the other systems.
+curl -LO https://github.com/OperantKit/experiment-core-rs/releases/latest/download/operant-rs-aarch64-apple-darwin.tar.gz
+tar xzf operant-rs-aarch64-apple-darwin.tar.gz
+./operant-rs-aarch64-apple-darwin/operant-rs run --schedule "FI30s" --output fi30-rs.txt --exit-reinforcers 5
+tail -n 1 fi30-rs.txt
+# 154.56400194973696	state_change	RUNNING	FINISHED
+```
+
+The release also has an npm package that runs sessions in Node.js and in the browser. Plots, analyses and hardware need the Python packages. [How to run a session without Python](https://github.com/OperantKit/experiment-core-rs#run-a-session-without-python) has the steps for each.
+
+With the Python packages, run a classic experiment:
 
 ```bash
 git clone https://github.com/OperantKit/operantkit-py
