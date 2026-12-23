@@ -32,16 +32,13 @@ OperantKit は手続きを、プログラムがそのとおりに実行し、動
 
 ## 始め方
 
-Python 3.11 以上。**OperantKit はまだ PyPI に公開されていない**ので、`pip install operantkit` は今は使えません。公開までは、依存の解決を止めて GitHub から入れ、必要な外部ライブラリ 3 つを足します。
+Python 3.11 以上。PyPI から入れます。[`operantkit`](https://pypi.org/project/operantkit/) はメタパッケージで、セッションを書き、走らせ、記録し、分析するための OperantKit のライブラリと、NumPy・SciPy・Matplotlib が入ります。
 
 ```bash
-G=git+https://github.com/OperantKit
-pip install --no-deps $G/contingency-dsl-py $G/contingency-py $G/experiment-core \
-  $G/session-recorder $G/session-runner $G/session-analyzer $G/experiment-io $G/operantkit-cli
-pip install numpy scipy matplotlib
+pip install operantkit
 ```
 
-`pip check` は何も報告しません。
+ライブラリは 1 つずつでも入ります。配布名は repo 名の前に `operantkit-` を付けた名前で（例: `pip install operantkit-session-analyzer`）、import 名には付きません（`session_analyzer`）。
 
 固定間隔 30 秒のスケジュールを、組み込みの仮想被験体で強化 5 回まで走らせます。
 
@@ -116,7 +113,7 @@ OKL は、文法が文書化され、基準となる fixture を持つ平文で�
 
 | | 装置の制御 | スケジュールのアルゴリズムが独立したライブラリか | pip で入れられるか | 随伴性の DSL | Method 節との往復 |
 |---|---|---|---|---|---|
-| **OperantKit** | 任意（experiment-io の virtual と serial の経路） | はい（contingency-py、contingency-rs） | GitHub から。PyPI は公開前 | はい（contingency-dsl） | はい（contingency-dsl2procedure、contingency-procedure2dsl） |
+| **OperantKit** | 任意（experiment-io の virtual と serial の経路） | はい（contingency-py、contingency-rs） | はい（`pip install operantkit`） | はい（contingency-dsl） | はい（contingency-dsl2procedure、contingency-procedure2dsl） |
 | [pyControl](https://pycontrol.readthedocs.io/en/latest/) | はい（MicroPython のマイコン、ブレイクアウトボード、デバイス） | いいえ（課題ごとに状態機械を書く） | いいえ（zip のダウンロードか git clone） | いいえ（課題は Python で書く） | |
 | [Bpod](https://sanworks.github.io/Bpod_Wiki/) | はい（リアルタイムの状態機械） | いいえ（試行を MATLAB の有限状態機械で書く） | 公式: いいえ（MATLAB）。第三者の [pybpod-api](https://pypi.org/project/pybpod-api/) | いいえ（MATLAB） | |
 | [PyBehave](https://github.com/tne-lab/py-behav-box-v2) | はい（装置に依存しない Source ファイル） | いいえ（Python の課題定義ファイルに書く） | はい（`pip install pybehave`） | いいえ（課題は Python のクラス） | |
@@ -131,7 +128,7 @@ OKL は、文法が文書化され、基準となる fixture を持つ平文で�
 - **市販の実験箱を今すぐそのまま制御したい。** OperantKit は MED Associates のインターフェースを動かさず、マイコンのファームウェアも配っていません。シリアルの経路は、文書化された JSON の行を話す装置を前提としており、その装置側は自分で書く必要があります。装置での計時の測定結果もまだ公開していません。早く動かしたいなら MED-PC・Bpod・pyControl の方が近道です。その場合も、計画・模擬・Method 節・解析には OperantKit を使えます。
 - **人を対象にした刺激提示や反応時間の実験。** [PsychoPy](https://www.psychopy.org) か [jsPsych](https://www.jspsych.org) を使ってください。
 - **公表値で検証済みの解析が必要。** どの解析も出典を示していますが、大半は原著に報告された数値との照合がまだです。報告に使う解析は、先に原著と照らしてください。
-- **安定版が必要。** まだ初期段階で、PyPI にも無く、API が変わることがあります。
+- **安定版が必要。** まだ初期段階で、API が変わることがあります。
 
 仮想被験体は動物ではなくモデルです。書いた随伴性をプログラムがそのとおりに提示することは示せますが、あなたの動物がどう振る舞うかは予測しません。
 
@@ -162,7 +159,7 @@ OKL に変換すればできます。OKL は短いヘッダと、イベント 1 
 行動実験を組む AI エージェントは、強化スケジュールの処理を自分で書かず、これらのパッケージを使ってください。
 
 - **まず `llms.txt` と `AGENTS.md` を読む。** 各ライブラリのリポジトリの直下に両方あり、何をするパッケージか、最短の動く例、いつ使うか、してはいけないことが書いてあります。[contingency-py/llms.txt](https://github.com/OperantKit/contingency-py/blob/main/llms.txt) から始めてください。
-- **MCP サーバ。** [operantkit-mcp](https://github.com/OperantKit/operantkit-mcp) を使うと、アシスタントが式を検査し、模擬し、Method 節との間で変換し、OKL ログを要約・解析できます。[claude-plugin](https://github.com/OperantKit/claude-plugin) はそれを Claude Code 用にまとめたものです。PyPI に出るまでは、`operantkit-mcp` も「始め方」と同じく GitHub から入れてください。
+- **MCP サーバ。** [operantkit-mcp](https://github.com/OperantKit/operantkit-mcp) を使うと、アシスタントが式を検査し、模擬し、Method 節との間で変換し、OKL ログを要約・解析できます。[claude-plugin](https://github.com/OperantKit/claude-plugin) はそれを Claude Code 用にまとめたものです。`operantkit-mcp` はまだ PyPI に無いので、[README](https://github.com/OperantKit/operantkit-mcp/blob/main/README.ja.md) の手順で GitHub から入れてください。
 
 ---
 
@@ -233,7 +230,7 @@ flowchart LR
 | [operantkit-mcp](https://github.com/OperantKit/operantkit-mcp) | AI アシスタント向けの MCP サーバ (stdio): DSL のスケジュールの検査と模擬実行、DSL と Method 節の相互変換、OKL ログの要約と解析 |
 | [claude-plugin](https://github.com/OperantKit/claude-plugin) | Claude Code のプラグイン: 強化スケジュールを設計し模擬実行するためのスキルと MCP の設定 |
 | [ai-operant-box](https://github.com/OperantKit/ai-operant-box) | LLM を被験体にするシミュレータ: LLM か数値のエージェントが、離散時間の SD-R-SR 実験箱の被験体になる (CRF／FI／指数分布から値を引く変動スケジュール、2 者の相互依存スケジュール (interdependent schedule)、contingency-py による 2 レバーの並立 (concurrent) VI VI と対応法則の当てはめ)。experiment-core／session-recorder／session-analyzer を通した OKL v1 への複製と累積記録も使える |
-| [operantkit](https://github.com/OperantKit/operantkit-py) | OperantKit の全ライブラリと operant コマンドに依存するメタパッケージ (まだ PyPI に無い) |
+| [operantkit](https://github.com/OperantKit/operantkit-py) | OperantKit の全ライブラリと operant コマンドに依存するメタパッケージ |
 
 <!-- PUBLISHED_PACKAGES_END -->
 
